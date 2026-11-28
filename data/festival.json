@@ -1,0 +1,296 @@
+{
+  "festival": {
+    "name": "제52회 서울독립영화제",
+    "edition": 2026,
+    "theme": "디깅",
+    "start": "2026-11-25",
+    "end": "2026-12-04",
+    "venues": [
+      "CGV압구정",
+      "CGV청담씨네시티"
+    ]
+  },
+  "coverage": {
+    "status": "partial_verified",
+    "moviesIncluded": 18,
+    "programsIncluded": 3,
+    "screeningsIncluded": 3,
+    "officialCatalogTotalNotIndependentlyReconciled": true,
+    "officialTimetableTotalNotIndependentlyReconciled": true,
+    "note": "이 데이터는 공식 SIFF 페이지에서 확인한 일부 레코드만 포함합니다. 전체 작품·프로그램·회차 완전판이 아닙니다."
+  },
+  "movies": [
+    {
+      "id": "m-dear-sunshine",
+      "title": "낮잠",
+      "english": "Dear Sunshine",
+      "director": "구지윤",
+      "year": 2026,
+      "runtime": 11,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-travel",
+      "title": "여행",
+      "english": "Travel",
+      "director": "김상호, 한웅규",
+      "year": 2026,
+      "runtime": 32,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-miari",
+      "title": "미아리고개",
+      "english": "Miari gogae",
+      "director": "권아영",
+      "year": 2026,
+      "runtime": 28,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-nowhere",
+      "title": "노웨어",
+      "english": "NOWHERE",
+      "director": "이주용",
+      "year": 2026,
+      "runtime": 22,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-view",
+      "title": "유리벽",
+      "english": "The View",
+      "director": "하성준",
+      "year": 2026,
+      "runtime": 20,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-place-returned",
+      "title": "돌아온 자리",
+      "english": "The Place Returned To",
+      "director": "김진국",
+      "year": 2026,
+      "runtime": 17,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-conversation",
+      "title": "통성명",
+      "english": "In Conversation with Beings",
+      "director": "박다영",
+      "year": 2026,
+      "runtime": 23,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-myeongnyun",
+      "title": "명륜과 남산",
+      "english": "Myeongnyun and Namsan",
+      "director": "권용진, 김동준, 장윤주",
+      "year": 2026,
+      "runtime": 30,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-cola",
+      "title": "콜라와 오차",
+      "english": "Cola and Ocha",
+      "director": "한유진",
+      "year": 2026,
+      "runtime": 26,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-dinner",
+      "title": "디너",
+      "english": "Dinner",
+      "director": "정해지",
+      "year": 2026,
+      "runtime": 5,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-real-christmas",
+      "title": "진짜 크리스마스",
+      "english": "A Real Christmas",
+      "director": "김진수",
+      "year": 2025,
+      "runtime": 12,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-knockback",
+      "title": "녹백",
+      "english": "Knock Back",
+      "director": "정찬희",
+      "year": 2025,
+      "runtime": 24,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-beam",
+      "title": "빔",
+      "english": "Beam",
+      "director": "고산, 최혜진",
+      "year": 2026,
+      "runtime": 30,
+      "section": "본선 단편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-baler",
+      "title": "베일러",
+      "english": "BALER",
+      "director": "오세현",
+      "year": 2026,
+      "runtime": 96,
+      "section": "본선 장편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-cancerous",
+      "title": "악성인간",
+      "english": "The Cancerous",
+      "director": "김은성",
+      "year": 2026,
+      "runtime": 80,
+      "section": "새로운선택",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-banana",
+      "title": "바나나 얼음 땡",
+      "english": "Banana Freeze Tag! : The Hundredth Day Party",
+      "director": "황다은, 박홍열",
+      "year": 2026,
+      "runtime": 122,
+      "section": "본선 장편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-view2",
+      "title": "소리그물",
+      "english": "Soundweave",
+      "director": "윤주영",
+      "year": 2026,
+      "runtime": 76,
+      "section": "본선 장편경쟁",
+      "url": "https://siff.kr/program/"
+    },
+    {
+      "id": "m-karma",
+      "title": "회생",
+      "english": "Karma",
+      "director": "김면우",
+      "year": 2026,
+      "runtime": 89,
+      "section": "페스티벌 초이스 장편",
+      "url": "https://siff.kr/program/"
+    }
+  ],
+  "programs": [
+    {
+      "id": "p-short-1",
+      "title": "본선 단편경쟁 1",
+      "movies": [
+        "m-dear-sunshine",
+        "m-travel",
+        "m-miari",
+        "m-nowhere"
+      ],
+      "source": "https://siff.kr/screen-section/short-competition/"
+    },
+    {
+      "id": "p-short-2",
+      "title": "본선 단편경쟁 2",
+      "movies": [
+        "m-view",
+        "m-place-returned",
+        "m-conversation",
+        "m-myeongnyun"
+      ],
+      "source": "https://siff.kr/screen-section/short-competition/"
+    },
+    {
+      "id": "p-short-3",
+      "title": "본선 단편경쟁 3",
+      "movies": [
+        "m-cola",
+        "m-dinner",
+        "m-real-christmas",
+        "m-knockback",
+        "m-beam"
+      ],
+      "source": "https://siff.kr/screen-section/short-competition/"
+    }
+  ],
+  "screenings": [
+    {
+      "id": "s-20261126-1730-art2",
+      "date": "2026-11-26",
+      "start": "17:30",
+      "end": "19:03",
+      "venue": "CGV압구정",
+      "theater": "신관 ART2관",
+      "programId": "p-short-1",
+      "events": [
+        "GV"
+      ],
+      "rating": "12",
+      "subtitles": [],
+      "source": "https://siff.kr/screening/timetable/",
+      "booking": "https://cgv.co.kr/cnm/movieBook/cinema",
+      "verified": true
+    },
+    {
+      "id": "s-20261128-1120-main3",
+      "date": "2026-11-28",
+      "start": "11:20",
+      "end": "12:53",
+      "venue": "CGV압구정",
+      "theater": "본관 3관",
+      "programId": "p-short-1",
+      "events": [
+        "GV"
+      ],
+      "rating": "12",
+      "subtitles": [],
+      "source": "https://siff.kr/screening/timetable/",
+      "booking": "https://cgv.co.kr/cnm/movieBook/cinema",
+      "verified": true
+    },
+    {
+      "id": "s-20261202-1330-art2",
+      "date": "2026-12-02",
+      "start": "13:30",
+      "end": "15:03",
+      "venue": "CGV압구정",
+      "theater": "신관 ART2관",
+      "programId": "p-short-1",
+      "events": [],
+      "rating": "12",
+      "subtitles": [],
+      "source": "https://siff.kr/screening/timetable/",
+      "booking": "https://cgv.co.kr/cnm/movieBook/cinema",
+      "verified": true
+    }
+  ],
+  "sources": {
+    "program": "https://siff.kr/program/",
+    "timetable": "https://siff.kr/screening/timetable/",
+    "shortCompetition": "https://siff.kr/screen-section/short-competition/"
+  }
+}
