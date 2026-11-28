@@ -1,35 +1,30 @@
-const tabs=[...document.querySelectorAll('[data-tab]')];
-function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'});}
-tabs.forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
-const KEY='siff2026_my_schedule_v1';
-let plans=JSON.parse(localStorage.getItem(KEY)||'[]');
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(plans));render();}
-function render(){
-  $('planCount').textContent=plans.length;
-  const list=$('planList');
-  if(!plans.length){list.innerHTML='<div class="empty-state">아직 추가한 상영 회차가 없습니다.<br>날짜와 프로그램을 입력해 나만의 관람 계획을 만들어보세요.</div>';return;}
-  list.innerHTML='';
-  plans.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-  plans.forEach(p=>{
-    const item=document.createElement('article');item.className='plan-item';
-    const time=document.createElement('div');time.className='plan-time';time.textContent=p.start+(p.end?' — '+p.end:'');const day=document.createElement('small');day.textContent=p.date;time.append(day);
-    const info=document.createElement('div');info.className='plan-info';const title=document.createElement('b');title.textContent=p.title;const detail=document.createElement('small');detail.textContent=[p.venue,p.theater,p.memo].filter(Boolean).join(' · ');info.append(title,detail);
-    const del=document.createElement('button');del.className='delete-btn';del.textContent='삭제';del.addEventListener('click',()=>{plans=plans.filter(x=>x.id!==p.id);save();});
-    item.append(time,info,del);list.append(item);
-  });
-}
-$('planForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const p={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:$('planDate').value,start:$('planStart').value,end:$('planEnd').value,title:$('planTitle').value.trim(),venue:$('planVenue').value,theater:$('planTheater').value.trim(),memo:$('planMemo').value.trim()};
-  if(plans.some(x=>x.date===p.date&&x.start===p.start&&x.title===p.title&&x.theater===p.theater)){alert('동일한 일정이 이미 등록되어 있습니다.');return;}
-  plans.push(p);e.target.reset();save();
-});
-$('clearPlan').addEventListener('click',()=>{if(confirm('저장된 시간표를 모두 삭제할까요?')){plans=[];save();}});
-$('dateJump').addEventListener('change',e=>{
-  if(!e.target.value)return;
-  const frame=$('scheduleFrame');
-  frame.src='https://iff.day/ko/seoul-independent/52/schedule?view=all';
-  window.open('https://iff.day/ko/seoul-independent/52/schedule?view=all','_blank','noopener');
-});
-render();
+const $=id=>document.getElementById(id);let db,selectedMovie=null,venue='전체',activeDate='2026-11-28',plans=JSON.parse(localStorage.getItem('siff26-plans')||'[]'),savedPlans=[];
+const dates=['2026-11-25','2026-11-26','2026-11-27','2026-11-28','2026-11-29','2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04'];
+const fmt=d=>{const [y,m,day]=d.split('-');return `${m}/${day}`};
+const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};
+async function init(){try{const r=await fetch('data/festival.json');db=await r.json();}catch(e){$('movieList').textContent='데이터 파일을 불러오지 못했습니다.';return}
+  selectedMovie=db.movies.find(m=>m.id==='m-travel')||db.movies[0];renderAll();$('dateFilter').addEventListener('change',()=>{activeDate=$('dateFilter').value;renderAll()});$('search').addEventListener('input',renderMovies);
+  document.querySelectorAll('[data-venue]').forEach(b=>b.onclick=()=>{venue=b.dataset.venue;document.querySelectorAll('[data-venue]').forEach(x=>x.classList.toggle('active',x===b));renderMovies()});
+  $('backBtn').onclick=()=>{selectedMovie=db.movies[0];renderAll()};$('bookmark').onclick=()=>toggleFavorite();$('savePlan').onclick=()=>{localStorage.setItem('siff26-plans',JSON.stringify(plans));alert('이 브라우저에 시간표를 저장했습니다.')};$('clearDay').onclick=()=>{plans=plans.filter(p=>p.date!==activeDate);persist();};}
+function programForMovie(id){return db.programs.filter(p=>p.movies.includes(id))}
+function screeningsForMovie(id){const pids=programForMovie(id).map(p=>p.id);return db.screenings.filter(s=>pids.includes(s.programId)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
+function renderAll(){renderMovies();renderDetail();renderPlanDates();renderTimeline()}
+function renderMovies(){const q=$('search').value.toLowerCase();let list=db.movies.filter(m=>(!q||(m.title+' '+m.english+' '+m.director).toLowerCase().includes(q)));
+ const dayIds=new Set(db.screenings.filter(s=>s.date===activeDate&&(venue==='전체'||s.venue===venue)).flatMap(s=>db.programs.find(p=>p.id===s.programId)?.movies||[]));
+ list=list.filter(m=>dayIds.has(m.id));
+ $('movieList').innerHTML='';list.forEach(m=>{const b=document.createElement('button');b.className='movie-card'+(selectedMovie?.id===m.id?' selected':'');b.innerHTML=`<div class="poster-placeholder">${m.english.slice(0,18)}</div><div class="movie-copy"><b>${m.title}</b><small>${m.director}　|　${m.year}　|　${m.runtime}분</small><em>${m.section}</em></div><span class="arrow">›</span>`;b.onclick=()=>{selectedMovie=m;renderAll()};$('movieList').append(b)});
+ if(!list.length)$('movieList').innerHTML='<div class="empty">선택한 날짜/극장에 등록된 데이터가 없습니다.</div>';}
+function renderDetail(){if(!selectedMovie)return;const m=selectedMovie,progs=programForMovie(m.id),ss=screeningsForMovie(m.id);
+ $('movieDetail').innerHTML=`<div class="film-art">${m.title}</div><h2 class="film-title">${m.title} <span style="font-size:15px;font-weight:500">(${m.english})</span></h2><div class="film-meta">${m.director}　|　${m.year}　|　극영화　|　${m.runtime}분</div><div class="film-synopsis">공식 SIFF 작품 페이지에서 확인되는 작품 정보입니다. 상세 시놉시스와 스틸컷은 공식 작품 상세 페이지가 연결되는 항목부터 추가합니다.</div>${progs.map(p=>`<span class="program-tag">${p.title}</span>`).join('')}`;
+ $('sessionCount').textContent=`확인된 회차 ${ss.length}건`;
+ $('sessionList').innerHTML=ss.map(s=>{const p=db.programs.find(x=>x.id===s.programId);return `<article class="session-card"><div><b>${fmt(s.date)}　${s.start} – ${s.end}</b><small>${p.title} · ${s.venue} ${s.theater}</small><small>${s.events.join(' · ')}　${s.rating||''}　좌석: 실시간 정보 미연동</small></div><div class="session-actions"><button class="add-btn" data-add="${s.id}">시간표 담기</button><a class="book-btn" href="${s.booking}" target="_blank" rel="noopener">CGV 예매 ↗</a></div></article>`}).join('')||'<div class="empty">이 영화의 회차 데이터가 아직 등록되지 않았습니다.</div>';
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addPlan(b.dataset.add));}
+function addPlan(id){const s=db.screenings.find(x=>x.id===id),p=db.programs.find(x=>x.id===s.programId);if(plans.some(x=>x.screeningId===id)){alert('이미 시간표에 담긴 회차입니다.');return}plans.push({screeningId:id,date:s.date,start:s.start,end:s.end,title:p.title,venue:s.venue,theater:s.theater});persist();activeDate=s.date;$('dateFilter').value=activeDate;renderPlanDates();renderTimeline();}
+function persist(){localStorage.setItem('siff26-plans',JSON.stringify(plans));renderPlanDates();renderTimeline()}
+function renderPlanDates(){$('planDates').innerHTML=dates.map(d=>`<button class="date-tab ${activeDate===d?'active':''}" data-day="${d}">${fmt(d)}</button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{activeDate=b.dataset.day;$('dateFilter').value=activeDate;renderAll()})}
+function renderTimeline(){const items=plans.filter(p=>p.date===activeDate).sort((a,b)=>a.start.localeCompare(b.start));$('daySummary').textContent=`${fmt(activeDate)} · 관람 ${items.length}회`;
+ let html='';for(let h=9;h<=22;h++){html+=`<div class="hour" style="top:${(h-9)*48+12}px">${String(h).padStart(2,'0')}:00</div>`}
+ items.forEach((p,i)=>{const top=Math.max(0,(mins(p.start)-540)*.8+12),height=Math.max(68,(mins(p.end)-mins(p.start))*.8);const conflict=items.some((q,j)=>i!==j&&mins(p.start)<mins(q.end)&&mins(q.start)<mins(p.end));html+=`<article class="timeline-item ${conflict?'conflict':''}" style="position:absolute;left:55px;right:8px;top:${top}px;min-height:${height}px"><button class="remove-plan" data-remove="${p.screeningId}">×</button><time>${p.start} – ${p.end}</time><b>${p.title}</b><small>${p.venue} ${p.theater}</small></article>`});
+ $('timeline').innerHTML=html+(items.length?'':'<div class="empty">이 날짜에는 아직 등록된 일정이 없습니다.</div>');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{plans=plans.filter(p=>p.screeningId!==b.dataset.remove);persist()});}
+function toggleFavorite(){const k='siff26-favs',f=JSON.parse(localStorage.getItem(k)||'[]');if(f.includes(selectedMovie.id))f.splice(f.indexOf(selectedMovie.id),1);else f.push(selectedMovie.id);localStorage.setItem(k,JSON.stringify(f));$('bookmark').textContent=f.includes(selectedMovie.id)?'★':'☆'}
+init();
